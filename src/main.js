@@ -92,7 +92,7 @@ const letters = $$('.hero__title .line > span')
 const pillows = $$('.pillow')
 gsap.set(letters, { yPercent: 110 })
 gsap.set('.reveal-fade', { opacity: 0, y: 24 })
-gsap.set('.top', { yPercent: -100 })
+gsap.set('.topbar', { yPercent: -100 })
 gsap.set('.dock', { yPercent: 160 })
 gsap.set(pillows, { y: () => -innerHeight * 0.9, rotate: () => gsap.utils.random(-40, 40), opacity: 0 })
 gsap.set('.drift', { opacity: 0 })
@@ -119,7 +119,7 @@ gsap.set('.drift', { opacity: 0 })
     // pillows drop in and land softly, each with a small squash
     .to(pillows, { y: 0, rotate: 0, opacity: 1, duration: 1.5, ease: 'back.out(1.1)', stagger: 0.14 }, 'wake+=0.8')
     .to('.reveal-fade', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.12 }, 'wake+=1.2')
-    .to('.top', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<')
+    .to('.topbar', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<')
     .to('.dock', { yPercent: 0, duration: 1.2, ease: 'expo.out' }, '<+=0.2')
     .add(() => { lenis.start(); $('#loader').remove(); navAuto() })
 }
@@ -128,10 +128,10 @@ gsap.set('.drift', { opacity: 0 })
    The dock stays: it is the navigation. ---------- */
 function navAuto() {
   let hidden = false, lastY = scrollY
-  const set = (h) => { if (h === hidden) return; hidden = h; gsap.to('.top', { yPercent: h ? -110 : 0, duration: 0.6, ease: 'power3.out' }) }
+  const set = (h) => { if (h === hidden) return; hidden = h; gsap.to('.topbar', { yPercent: h ? -110 : 0, duration: 0.6, ease: 'power3.out' }) }
   const check = () => {
     const y = scrollY, dy = y - lastY
-    $('.top').classList.toggle('is-over', y > innerHeight * 0.8)
+    $('.topbar').classList.toggle('is-over', y > innerHeight * 0.8)
     if (Math.abs(dy) > 6) { set(dy > 0 && y > innerHeight * 0.6); lastY = y }
   }
   lenis.on('scroll', check)

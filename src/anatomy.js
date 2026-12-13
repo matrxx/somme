@@ -39,7 +39,7 @@ export function initAnatomy() {
       // which layer is being described (after the opening phase)
       const walk = gsap.utils.clamp(0, 0.9999, (cur - 0.3) / 0.66)
       const a = cur < 0.3 ? -1 : Math.floor(walk * N)
-      const gap = innerWidth < 820 ? 40 : 58
+      const gap = innerWidth < 820 ? 40 : Math.min(58, innerHeight * 0.055)
       // keep the whole stack centred on its middle while it opens
       const mid = (total + (N - 1) * gap * e) / 2
       slabs.forEach((s, i) => {

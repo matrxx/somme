@@ -50,16 +50,16 @@ button,input{font:inherit;color:inherit}
 .glass:hover::before{opacity:1}
 
 /* ---------- top bar : logo in the middle, the hour on the right ---------- */
-.top{position:fixed;top:0;left:0;right:0;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);color:var(--fg,var(--ink));pointer-events:none}
-.top a{pointer-events:auto}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);color:var(--fg,var(--ink));pointer-events:none}
+.topbar a{pointer-events:auto}
 /* past the hero, a veil of the page colour keeps the bar legible over text */
-.top::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(var(--bg) 55%,transparent);opacity:0;transition:opacity .5s}
-.top.is-over::before{opacity:1}
-.top__logo{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.03em;font-variation-settings:'opsz' 144,var(--soft)}
-.top__side{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.top__clock{justify-self:end;display:flex;align-items:center;gap:9px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.top__clock b{font-weight:500}
-.top__clock i{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,216,138,.28)}
+.topbar::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(var(--bg) 55%,transparent);opacity:0;transition:opacity .5s}
+.topbar.is-over::before{opacity:1}
+.topbar__logo{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.03em;font-variation-settings:'opsz' 144,var(--soft)}
+.topbar__side{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.topbar__clock{justify-self:end;display:flex;align-items:center;gap:9px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.topbar__clock b{font-weight:500}
+.topbar__clock i{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,216,138,.28)}
 
 /* ---------- dock : the navigation, a glass pill at the bottom ---------- */
 .dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;z-index:70;display:flex;gap:2px;padding:6px;color:var(--fg,var(--ink));font-size:15px;white-space:nowrap}
@@ -139,7 +139,7 @@ h2{font-family:var(--serif);font-weight:330;letter-spacing:-.045em;line-height:.
 .anatomy__head{grid-column:1/-1;display:flex;flex-direction:column;gap:18px}
 .anatomy__head h2{font-size:clamp(46px,6.6vw,118px)}
 .anatomy__scene{position:relative;perspective:1800px;perspective-origin:50% 30%;display:grid;place-items:center}
-.stack{--w:min(36vw,500px);--d:calc(var(--w)*.66);position:relative;width:var(--w);height:var(--d);transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg)}
+.stack{--w:min(36vw,500px,50svh);--d:calc(var(--w)*.66);position:relative;width:var(--w);height:var(--d);transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg)}
 .slab{position:absolute;inset:0;transform-style:preserve-3d;transition:filter .5s}
 .slab .f{position:absolute;transition:filter .6s var(--ease)}
 .slab .top{inset:0;transform:translateZ(var(--h));border-radius:3px}
@@ -167,11 +167,20 @@ h2{font-family:var(--serif);font-weight:330;letter-spacing:-.045em;line-height:.
 .anatomy__labels h3{font-family:var(--serif);font-weight:350;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.03em;line-height:1;font-variation-settings:'opsz' 144,var(--soft)}
 .anatomy__labels p{font-size:15px;line-height:1.45;max-width:300px;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .4s,margin .6s var(--ease)}
 .anatomy__labels li.on p{max-height:6em;opacity:.8;margin-top:6px}
+/* desktop: heading | mattress | labels, so the open stack gets the full height */
+@media(min-width:821px){
+  .anatomy__pin{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(240px,340px);grid-template-rows:1fr;padding-top:calc(var(--pad) + 70px);padding-bottom:calc(var(--pad) + 70px)}
+  .anatomy__head{grid-column:1;grid-row:1;align-self:center}
+  .anatomy__head h2{font-size:clamp(46px,5.2vw,104px)}
+  .anatomy__scene{grid-column:2;grid-row:1}
+  .stack{--w:min(29vw,480px,50svh)}
+  .anatomy__labels{grid-column:3;grid-row:1}
+}
 .anatomy__prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:color-mix(in srgb,currentColor 12%,transparent)}
 .anatomy__prog i{display:block;height:100%;width:0;background:var(--sky-deep)}
 @media(max-width:820px){
   .anatomy{height:420vh}
-  .anatomy__pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:96px var(--pad) 40px}
+  .anatomy__pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:90px var(--pad) 96px}
   .stack{--w:62vw}
   .anatomy__labels{position:relative;height:120px;gap:0}
   .anatomy__labels li{position:absolute;inset:0 0 auto 0}
@@ -307,8 +316,8 @@ h2{font-family:var(--serif);font-weight:330;letter-spacing:-.045em;line-height:.
    layouts where a desktop composition would only make the page longer. */
 @media(max-width:820px){
   .grain{display:none}
-  .top__side:first-child{visibility:hidden}
-  .top{padding:14px var(--pad)}
+  .topbar__side:first-child{visibility:hidden}
+  .topbar{padding:14px var(--pad)}
   .dock{font-size:14px;bottom:calc(12px + env(safe-area-inset-bottom))}
   .dock a{padding:11px 15px}
   .dock .dock__opt{display:none}
@@ -334,6 +343,6 @@ h2{font-family:var(--serif);font-weight:330;letter-spacing:-.045em;line-height:.
   .footer__word{font-size:30vw}
 }
 @media(max-width:380px){
-  .top__logo{font-size:26px}
+  .topbar__logo{font-size:26px}
   .dock a{padding:11px 12px}
 }
