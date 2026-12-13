@@ -8,7 +8,6 @@ export function initAnatomy() {
   const stack = document.getElementById('stack')
   const slabs = [...stack.querySelectorAll('.slab')]
   const labels = [...document.querySelectorAll('#layerLabels li')]
-  const prog = document.getElementById('anatomyProg')
   const N = slabs.length
   const heights = slabs.map((s) => parseFloat(getComputedStyle(s).getPropertyValue('--h')))
   // resting z of each slab: stacked from the bottom (last in DOM) up
@@ -52,7 +51,6 @@ export function initAnatomy() {
         if (a < 0) gsap.to(labels, { opacity: e > 0.5 ? 0.28 : 0, x: 14, duration: 0.5, overwrite: true }), slabs.forEach((s) => s.classList.remove('dim'))
         else show(a)
       }
-      prog.style.width = cur * 100 + '%'
     },
   }
 }

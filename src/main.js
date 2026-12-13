@@ -182,6 +182,19 @@ $$('.glass').forEach((el) => {
   })
 }
 
+/* ---------- cloud bands : each layer crosses the seam at its own pace ---------- */
+$$('.cloudline').forEach((band) => {
+  $$('.cloudline__c', band).forEach((c, i) => {
+    const s = +c.dataset.speed, d = +c.dataset.drift
+    gsap.fromTo(c, { yPercent: 40 * s, x: -d }, {
+      yPercent: -40 * s, x: d, ease: 'none',
+      scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true },
+    })
+    // a slow breath on top of the parallax, so the band is never quite still
+    gsap.to(c, { scale: 1.04, duration: 5 + i * 1.3, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 60%' })
+  })
+})
+
 /* ---------- marquee, reacts to scroll speed ---------- */
 {
   const track = $('#stripTrack')
