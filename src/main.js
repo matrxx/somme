@@ -69,7 +69,8 @@ ScrollTrigger.create({
   onUpdate: (s) => {
     const m = Math.round((7 * 60 + s.progress * 16 * 60) / 5) * 5
     $('#clockVal').textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
-    $('#clockDot').style.top = s.progress * 100 + '%'
+    // the sun in the top bar cools into a moon as the day runs out
+    $('#clockSun').style.background = gsap.utils.interpolate('#ffd88a', '#d9def7', gsap.utils.clamp(0, 1, (s.progress - 0.6) / 0.4))
   },
 })
 
@@ -85,14 +86,14 @@ const fitWord = (el, maxH) => {
   document.fonts.ready.then(fit)
   addEventListener('resize', fit)
 }
-fitWord($('.hero__title'), 0.62)
 
 /* ---------- loader : a night in fast-forward, then the clouds part ---------- */
 const letters = $$('.hero__title .line > span')
 const pillows = $$('.pillow')
 gsap.set(letters, { yPercent: 110 })
 gsap.set('.reveal-fade', { opacity: 0, y: 24 })
-gsap.set('.nav', { yPercent: -100 })
+gsap.set('.top', { yPercent: -100 })
+gsap.set('.dock', { yPercent: 160 })
 gsap.set(pillows, { y: () => -innerHeight * 0.9, rotate: () => gsap.utils.random(-40, 40), opacity: 0 })
 gsap.set('.drift', { opacity: 0 })
 {
@@ -118,21 +119,36 @@ gsap.set('.drift', { opacity: 0 })
     // pillows drop in and land softly, each with a small squash
     .to(pillows, { y: 0, rotate: 0, opacity: 1, duration: 1.5, ease: 'back.out(1.1)', stagger: 0.14 }, 'wake+=0.8')
     .to('.reveal-fade', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.12 }, 'wake+=1.2')
-    .to('.nav', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<')
+    .to('.top', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<')
+    .to('.dock', { yPercent: 0, duration: 1.2, ease: 'expo.out' }, '<+=0.2')
     .add(() => { lenis.start(); $('#loader').remove(); navAuto() })
 }
 
-/* ---------- nav : tucks away while reading down, returns on the way up ---------- */
+/* ---------- top bar : tucks away while reading down, returns on the way up.
+   The dock stays: it is the navigation. ---------- */
 function navAuto() {
   let hidden = false, lastY = scrollY
-  const set = (h) => { if (h === hidden) return; hidden = h; gsap.to('.nav', { yPercent: h ? -110 : 0, duration: 0.6, ease: 'power3.out' }) }
+  const set = (h) => { if (h === hidden) return; hidden = h; gsap.to('.top', { yPercent: h ? -110 : 0, duration: 0.6, ease: 'power3.out' }) }
   const check = () => {
     const y = scrollY, dy = y - lastY
+    $('.top').classList.toggle('is-over', y > innerHeight * 0.8)
     if (Math.abs(dy) > 6) { set(dy > 0 && y > innerHeight * 0.6); lastY = y }
   }
   lenis.on('scroll', check)
   addEventListener('scroll', check, { passive: true })
 }
+
+/* ---------- liquid glass : the highlight follows the pointer or the finger ---------- */
+$$('.glass').forEach((el) => {
+  const move = (e) => {
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%')
+    el.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%')
+  }
+  el.addEventListener('pointermove', move)
+  el.addEventListener('pointerdown', (e) => { move(e); gsap.fromTo(el, { scale: 0.96 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1,0.4)' }) })
+  el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my') })
+})
 
 /* ---------- hero : parallax, squishy pillows, scroll exit ---------- */
 {
@@ -407,7 +423,7 @@ gsap.from('.atelier__txt > *', { y: 50, opacity: 0, stagger: 0.1, duration: 1.1,
     const n = parseInt(bg.slice(1), 16), lum = ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) / 255
     return { el: $(s), bg, fg: lum > 0.5 ? '#17233a' : '#f5f1e8' }
   })
-  const root = $('.content')
+  const root = document.documentElement // the top bar and the dock read the tones too
   let lastBg = ''
   const paint = () => {
     const vh = innerHeight

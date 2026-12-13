@@ -23,20 +23,20 @@
   <div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
   <div class="grain"></div>
 
-  <!-- Horloge de scroll : de 7 h à 23 h -->
-  <aside class="clock" aria-hidden="true">
-    <span class="clock__val" id="clockVal">07:00</span>
-    <span class="clock__track"><i id="clockDot"></i></span>
-  </aside>
-
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-magnetic>Somme</a>
-    <nav class="nav__links">
-      <a href="#collection" data-magnetic>Collection</a>
-      <a href="#atelier" data-magnetic>Atelier</a>
-      <a href="#choisir" class="nav__cta" data-magnetic>Trouver mon oreiller</a>
-    </nav>
+  <!-- En-tête : logo au centre, l'heure du jour à droite (de 7 h à 23 h au fil du scroll) -->
+  <header class="top" id="topBar">
+    <span class="top__side">Atelier de Roubaix</span>
+    <a href="#top" class="top__logo">Somme</a>
+    <span class="top__side top__clock" aria-hidden="true"><i id="clockSun"></i><b id="clockVal">07:00</b></span>
   </header>
+
+  <!-- Navigation : un dock de verre en bas de l'écran -->
+  <nav class="dock glass" id="dock" aria-label="Navigation">
+    <a href="#collection">Collection</a>
+    <a href="#anatomie" class="dock__opt">Matelas</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#choisir" class="dock__cta">Mon oreiller</a>
+  </nav>
 
   <main class="content" id="top">
     <!-- HERO -->
@@ -53,15 +53,16 @@
       <img class="drift drift--near" data-depth="1.8" src="/media/cloud_puff.webp" alt="" />
 
       <div class="hero__inner">
-        <p class="eyebrow reveal-fade"><span class="dot"></span> Literie naturelle<span class="eyebrow__more"> · Atelier de Roubaix</span></p>
-        <h1 class="hero__title" aria-label="Somme">
-          <span class="line"><span>S</span><span>o</span><span>m</span><span>m</span><span>e</span></span>
+        <p class="hero__kicker reveal-fade"><span class="dot"></span> Oreillers · Couettes · Matelas</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Dormir sur du duvet,</span></span>
+          <span class="line"><span><em>de la laine et du lin.</em></span></span>
         </h1>
-        <div class="hero__foot reveal-fade">
-          <p>Oreillers, couettes et matelas en duvet, laine et lin.<br />Cousus à la main, essayés cent nuits chez vous.</p>
-          <a href="#collection" class="btn" data-magnetic><span>Voir la collection</span><b>↓</b></a>
-        </div>
+        <p class="hero__sub reveal-fade">Cousus à la main à Roubaix, essayés cent nuits chez vous.</p>
+        <a href="#collection" class="glass glass--cta reveal-fade"><span>Voir la collection</span><b aria-hidden="true">↓</b></a>
       </div>
+      <p class="hero__corner hero__corner--l reveal-fade">100 nuits d'essai<br />retour gratuit</p>
+      <p class="hero__corner hero__corner--r reveal-fade">Expédié sous 48 h<br />depuis l'atelier</p>
     </section>
 
     <!-- MARQUEE -->
