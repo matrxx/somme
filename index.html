@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOMME — Literie naturelle, atelier de Roubaix</title>
+  <meta name="description" content="Somme fabrique oreillers, couettes et matelas en duvet, laine et lin, cousus à la main à Roubaix. 100 nuits pour essayer." />
+  <meta name="theme-color" content="#a9d2f0" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <!-- Loader : une nuit en accéléré, puis les nuages s'écartent -->
+  <div class="loader" id="loader" role="progressbar" aria-label="Chargement">
+    <img class="loader__cloud loader__cloud--l" src="/media/cloud_puff.webp" alt="" />
+    <img class="loader__cloud loader__cloud--r" src="/media/cloud_bank.webp" alt="" />
+    <img class="loader__cloud loader__cloud--b" src="/media/cloud_puff.webp" alt="" />
+    <div class="loader__mid">
+      <p class="loader__time"><b id="loaderH">0</b> h <b id="loaderM">00</b></p>
+      <p class="loader__cap">Une nuit complète, en accéléré</p>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
+  <div class="grain"></div>
+
+  <!-- Horloge de scroll : de 7 h à 23 h -->
+  <aside class="clock" aria-hidden="true">
+    <span class="clock__val" id="clockVal">07:00</span>
+    <span class="clock__track"><i id="clockDot"></i></span>
+  </aside>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>Somme</a>
+    <nav class="nav__links">
+      <a href="#collection" data-magnetic>Collection</a>
+      <a href="#atelier" data-magnetic>Atelier</a>
+      <a href="#choisir" class="nav__cta" data-magnetic>Trouver mon oreiller</a>
+    </nav>
+  </header>
+
+  <main class="content" id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="skyCanvas"></canvas>
+
+      <img class="drift drift--far" data-depth="0.25" src="/media/cloud_bank.webp" alt="" />
+      <img class="drift drift--mid" data-depth="0.45" src="/media/cloud_puff.webp" alt="" />
+
+      <img class="pillow pillow--white" data-depth="1" src="/media/pillow_white.webp" alt="" />
+      <img class="pillow pillow--stripe" data-depth="1.4" src="/media/pillow_stripe.webp" alt="" />
+      <img class="pillow pillow--oat" data-depth="0.7" src="/media/pillow_oat.webp" alt="" />
+
+      <img class="drift drift--near" data-depth="1.8" src="/media/cloud_puff.webp" alt="" />
+
+      <div class="hero__inner">
+        <p class="eyebrow reveal-fade"><span class="dot"></span> Literie naturelle · Atelier de Roubaix</p>
+        <h1 class="hero__title" aria-label="Somme">
+          <span class="line"><span>S</span><span>o</span><span>m</span><span>m</span><span>e</span></span>
+        </h1>
+        <div class="hero__foot reveal-fade">
+          <p>Oreillers, couettes et matelas en duvet, laine et lin.<br />Cousus à la main, essayés cent nuits chez vous.</p>
+          <a href="#collection" class="btn" data-magnetic><span>Voir la collection</span><b>↓</b></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="strip" aria-label="Nos matières">
+      <div class="strip__track" id="stripTrack">
+        <span>Duvet d'oie du Gers</span><i></i><span>Laine des Pyrénées</span><i></i><span>Lin de Normandie</span><i></i><span>Latex d'hévéa</span><i></i><span>Percale 80 fils</span><i></i>
+      </div>
+    </section>
+
+    <!-- MANIFESTE -->
+    <section class="manifesto" id="manifeste">
+      <p class="manifesto__text" id="manifestoText">Un bon oreiller n'a pas d'avis. Il suit votre nuque, garde sa forme jusqu'au matin et ne sent rien d'autre que le linge propre. Nous en fabriquons environ quarante par jour, à la main, dans une ancienne filature du Nord.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="100">0</b><span>nuits pour essayer, retour gratuit</span></div>
+        <div class="stat"><b data-count="12">0</b><span>artisans à l'atelier de Roubaix</span></div>
+        <div class="stat"><b data-count="15">0</b><span>ans de garantie sur les matelas</span></div>
+      </div>
+    </section>
+
+    <!-- ANATOMIE : le matelas s'ouvre couche par couche au scroll -->
+    <section class="anatomy" id="anatomie">
+      <div class="anatomy__pin">
+        <div class="anatomy__head">
+          <p class="kicker">Matelas Nimbus</p>
+          <h2><span class="line"><span>Cinq couches,</span></span><span class="line"><span><em>zéro mousse.</em></span></span></h2>
+        </div>
+        <div class="anatomy__scene">
+          <div class="stack" id="stack">
+            <div class="slab slab--ticking" style="--i:0;--h:14px"><div class="f top"></div><div class="f front"></div><div class="f side"></div></div>
+            <div class="slab slab--wool" style="--i:1;--h:34px"><div class="f top"></div><div class="f front"></div><div class="f side"></div></div>
+            <div class="slab slab--latex" style="--i:2;--h:40px"><div class="f top"></div><div class="f front"></div><div class="f side"></div></div>
+            <div class="slab slab--springs" style="--i:3;--h:70px"><div class="f top"></div><div class="f front"></div><div class="f side"></div></div>
+            <div class="slab slab--base" style="--i:4;--h:16px"><div class="f top"></div><div class="f front"></div><div class="f side"></div></div>
+          </div>
+        </div>
+        <ol class="anatomy__labels" id="layerLabels">
+          <li><span>01</span><h3>Coutil</h3><p>Coton bio non blanchi, capitonné à la main tous les 18 cm.</p></li>
+          <li><span>02</span><h3>Laine</h3><p>1,2 kg/m² de laine des Pyrénées. Elle garde au chaud l'hiver et évacue l'humidité l'été.</p></li>
+          <li><span>03</span><h3>Latex</h3><p>Sève d'hévéa, perforée en sept zones : plus souple aux épaules, plus ferme aux hanches.</p></li>
+          <li><span>04</span><h3>Ressorts</h3><p>1 040 ressorts ensachés un à un. Votre voisin de lit se retourne, vous ne le sentez pas.</p></li>
+          <li><span>05</span><h3>Fond</h3><p>Toile de lin et jute, pour que l'air passe aussi par-dessous.</p></li>
+        </ol>
+        <div class="anatomy__prog"><i id="anatomyProg"></i></div>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="collection" id="collection">
+      <div class="collection__head">
+        <h2><span class="line"><span>Sept pièces,</span></span><span class="line"><span><em>nommées d'après le ciel.</em></span></span></h2>
+        <p>Chaque pièce est cousue à la commande et part de l'atelier sous 48 h.</p>
+      </div>
+      <ul class="collection__list" id="collectionList">
+        <li data-img="/media/pillow_white.webp" data-cut><span class="n">01</span><h3>Cumulus</h3><p>Oreiller, 90 % duvet d'oie, percale</p><b>89 €</b><img src="/media/pillow_white.webp" alt="" loading="lazy" /></li>
+        <li data-img="/media/bedroom.jpg"><span class="n">02</span><h3>Stratus</h3><p>Couette quatre saisons, deux épaisseurs pressionnées</p><b>289 €</b><img src="/media/bedroom.jpg" alt="" loading="lazy" /></li>
+        <li data-img="/media/mattress.jpg"><span class="n">03</span><h3>Nimbus</h3><p>Matelas laine, latex et ressorts ensachés</p><b>1 190 €</b><img src="/media/mattress.jpg" alt="" loading="lazy" /></li>
+        <li data-img="/media/linen.jpg"><span class="n">04</span><h3>Cirrus</h3><p>Parure en lin lavé, bleu ciel ou écru</p><b>169 €</b><img src="/media/linen.jpg" alt="" loading="lazy" /></li>
+        <li data-img="/media/percale.jpg"><span class="n">05</span><h3>Altus</h3><p>Drap housse et taies, percale 80 fils</p><b>119 €</b><img src="/media/percale.jpg" alt="" loading="lazy" /></li>
+        <li data-img="/media/throw.jpg"><span class="n">06</span><h3>Nuée</h3><p>Plaid en laine, carreaux bleu passé</p><b>139 €</b><img src="/media/throw.jpg" alt="" loading="lazy" /></li>
+        <li data-img="/media/pillow_stripe.webp" data-cut><span class="n">07</span><h3>Brume</h3><p>Coussin carré, lin à fines rayures</p><b>49 €</b><img src="/media/pillow_stripe.webp" alt="" loading="lazy" /></li>
+      </ul>
+      <div class="preview" id="preview"><img alt="" /><img alt="" /></div>
+    </section>
+
+    <!-- MATIÈRES -->
+    <section class="matter" id="matieres">
+      <div class="matter__head">
+        <h2><span class="line"><span>Trois matières,</span></span><span class="line"><span><em>rien d'autre.</em></span></span></h2>
+        <p>Pas de polyester, pas de mousse, pas de traitement antibactérien. Ce qui ne pousse pas ou ne se tond pas n'entre pas à l'atelier.</p>
+      </div>
+      <div class="matter__grid">
+        <article class="mat">
+          <div class="mat__img"><img src="/media/feather.webp" alt="Plume de duvet d'oie" data-cursor="Souffler" /></div>
+          <h3>Duvet</h3>
+          <p>Collecté dans des élevages du Gers, lavé à l'eau de source, jamais blanchi au chlore. Pouvoir gonflant de 750 cuin.</p>
+        </article>
+        <article class="mat">
+          <div class="mat__img"><img src="/media/wool.webp" alt="Mèche de laine cardée" data-cursor="Souffler" /></div>
+          <h3>Laine</h3>
+          <p>Tondue dans les Pyrénées au printemps, cardée à Mazamet. Elle absorbe jusqu'à un tiers de son poids en humidité sans paraître mouillée.</p>
+        </article>
+        <article class="mat">
+          <div class="mat__img"><img src="/media/flax.webp" alt="Botte de lin" data-cursor="Souffler" /></div>
+          <h3>Lin</h3>
+          <p>Cultivé en Normandie, filé et tissé dans le Nord, lavé à la pierre. Il s'adoucit à chaque lavage pendant des années.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ATELIER -->
+    <section class="atelier" id="atelier">
+      <div class="atelier__img"><img src="/media/atelier.jpg" alt="Mains cousant le bord d'un oreiller à l'atelier" /></div>
+      <div class="atelier__txt">
+        <p class="kicker">L'atelier</p>
+        <h2>« Un bon oreiller, on l'oublie <em>dès le matin.</em> »</h2>
+        <p>En 2014, Hélène Vasseur reprend un étage d'une ancienne filature du quartier de l'Épeule avec deux couturières et une machine à garnir des années 60. Aujourd'hui, douze personnes y cousent, garnissent et ferment chaque pièce, et chacune porte une étiquette signée par la main qui l'a terminée.</p>
+        <svg class="sign" viewBox="0 0 300 80" fill="none" aria-hidden="true"><path id="signPath" d="M8 54c14-30 30-40 36-30s-20 36-4 36 26-28 44-28 2 26 20 24 24-22 38-24 4 18 20 14 28-16 42-12 16 14 34 6 22-14 30-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <small>Hélène Vasseur, fondatrice</small>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="gallery" aria-label="Galerie">
+      <div class="gallery__track" id="galleryTrack">
+        <img src="/media/linen.jpg" alt="" /><img src="/media/bedroom.jpg" alt="" /><img src="/media/throw.jpg" alt="" /><img src="/media/mattress.jpg" alt="" /><img src="/media/atelier.jpg" alt="" /><img src="/media/percale.jpg" alt="" />
+      </div>
+    </section>
+
+    <!-- CHOISIR : petit questionnaire -->
+    <section class="pick" id="choisir">
+      <div class="pick__head">
+        <h2><span class="line"><span>Et vous,</span></span><span class="line"><span><em>comment dormez-vous ?</em></span></span></h2>
+        <p>Trois questions, un oreiller. Si ce n'est pas le bon, vous avez cent nuits pour nous le renvoyer.</p>
+      </div>
+      <form class="form" id="pickForm" autocomplete="off">
+        <div class="field"><span>Position</span>
+          <div class="chips" data-name="pos"><button type="button" data-v="dos">Sur le dos</button><button type="button" class="on" data-v="cote">Sur le côté</button><button type="button" data-v="ventre">Sur le ventre</button></div>
+        </div>
+        <div class="field"><span>La nuit, vous avez plutôt</span>
+          <div class="chips" data-name="temp"><button type="button" data-v="chaud">Chaud</button><button type="button" class="on" data-v="neutre">Ni l'un ni l'autre</button><button type="button" data-v="froid">Froid</button></div>
+        </div>
+        <div class="field"><span>Vous aimez</span>
+          <div class="chips" data-name="feel"><button type="button" data-v="souple">Qu'il s'enfonce</button><button type="button" class="on" data-v="mi">Entre les deux</button><button type="button" data-v="ferme">Qu'il tienne</button></div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <img id="resultImg" src="/media/pillow_white.webp" alt="" />
+          <div>
+            <small>Votre oreiller</small>
+            <h3 id="resultName">Cumulus ferme</h3>
+            <p id="resultWhy">Sur le côté, l'épaule creuse un vide : il faut un oreiller épais qui ne s'affaisse pas.</p>
+          </div>
+        </div>
+        <button class="submit" type="submit" data-magnetic><span id="submitLabel">L'essayer cent nuits · 89 €</span><b>→</b></button>
+        <p class="form__ok" id="formOk" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="footer-spacer" id="footerSpacer"></div>
+
+  <footer class="footer" id="footer">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <div><h4>Atelier &amp; boutique</h4><span>Quartier de l'Épeule</span><span>59100 Roubaix</span></div>
+      <div><h4>Écrire</h4><a href="mailto:bonjour@somme.example">bonjour@somme.example</a><a href="tel:+33300000000">03 00 00 00 00</a></div>
+      <div><h4>Horaires</h4><span>Du mardi au samedi</span><span>10 h – 19 h</span></div>
+      <a href="#top" class="footer__top" data-magnetic>Retour au matin ↑</a>
+    </div>
+    <div class="footer__word" id="footerWord" aria-label="Somme"></div>
+    <div class="footer__legal"><span>© 2026 Somme</span><span>Site de démonstration, marque fictive</span></div>
+  </footer>
+</body>
+</html>
