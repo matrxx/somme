@@ -53,7 +53,7 @@
       <img class="drift drift--near" data-depth="1.8" src="/media/cloud_puff.webp" alt="" />
 
       <div class="hero__inner">
-        <p class="eyebrow reveal-fade"><span class="dot"></span> Literie naturelle · Atelier de Roubaix</p>
+        <p class="eyebrow reveal-fade"><span class="dot"></span> Literie naturelle<span class="eyebrow__more"> · Atelier de Roubaix</span></p>
         <h1 class="hero__title" aria-label="Somme">
           <span class="line"><span>S</span><span>o</span><span>m</span><span>m</span><span>e</span></span>
         </h1>
@@ -108,22 +108,81 @@
       </div>
     </section>
 
-    <!-- COLLECTION -->
+    <!-- COLLECTION : des cartes-coussins qui dérivent comme des nuages -->
     <section class="collection" id="collection">
-      <div class="collection__head">
-        <h2><span class="line"><span>Sept pièces,</span></span><span class="line"><span><em>nommées d'après le ciel.</em></span></span></h2>
-        <p>Chaque pièce est cousue à la commande et part de l'atelier sous 48 h.</p>
+      <div class="collection__pin">
+        <div class="collection__intro">
+          <p class="kicker">La collection</p>
+          <h2><span class="line"><span>Sept pièces,</span></span><span class="line"><span><em>nommées d'après le ciel.</em></span></span></h2>
+          <p>Chaque pièce est cousue à la commande et part de l'atelier sous 48 h.</p>
+        </div>
+        <div class="collection__track" id="colTrack">
+        <article class="card" data-cut>
+          <div class="card__img"><img src="/media/pillow_white.webp" alt="Oreiller Cumulus" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">01 · Oreiller</span>
+            <h3>Cumulus</h3>
+            <p>90 % duvet d'oie, enveloppe en percale. Souple, médium ou ferme.</p>
+            <div class="card__foot"><b>89 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><img src="/media/bedroom.jpg" alt="Couette Stratus" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">02 · Couette</span>
+            <h3>Stratus</h3>
+            <p>Deux épaisseurs qui se pressionnent : la fine l'été, les deux l'hiver.</p>
+            <div class="card__foot"><b>289 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><img src="/media/mattress.jpg" alt="Matelas Nimbus" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">03 · Matelas</span>
+            <h3>Nimbus</h3>
+            <p>Laine, latex et 1 040 ressorts ensachés. Retourné une fois par saison.</p>
+            <div class="card__foot"><b>1 190 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><img src="/media/linen.jpg" alt="Parure Cirrus" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">04 · Parure</span>
+            <h3>Cirrus</h3>
+            <p>Housse et deux taies en lin lavé, bleu ciel ou écru.</p>
+            <div class="card__foot"><b>169 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><img src="/media/percale.jpg" alt="Draps Altus" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">05 · Draps</span>
+            <h3>Altus</h3>
+            <p>Drap housse et taies en percale 80 fils, frais au toucher.</p>
+            <div class="card__foot"><b>119 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__img"><img src="/media/throw.jpg" alt="Plaid Nuée" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">06 · Plaid</span>
+            <h3>Nuée</h3>
+            <p>Laine des Pyrénées tissée à carreaux bleu passé, 130 × 180 cm.</p>
+            <div class="card__foot"><b>139 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        <article class="card" data-cut>
+          <div class="card__img"><img src="/media/pillow_stripe.webp" alt="Coussin Brume" loading="lazy" draggable="false" /></div>
+          <div class="card__body">
+            <span class="card__n">07 · Coussin</span>
+            <h3>Brume</h3>
+            <p>Lin à fines rayures, garni de plumes. Pour lire assis.</p>
+            <div class="card__foot"><b>49 €</b><button type="button" class="card__add">Ajouter</button></div>
+          </div>
+        </article>
+        </div>
+        <div class="collection__bar" aria-hidden="true"><span id="colCount">01</span><i><b id="colProg"></b></i><span>07</span></div>
       </div>
-      <ul class="collection__list" id="collectionList">
-        <li data-img="/media/pillow_white.webp" data-cut><span class="n">01</span><h3>Cumulus</h3><p>Oreiller, 90 % duvet d'oie, percale</p><b>89 €</b><img src="/media/pillow_white.webp" alt="" loading="lazy" /></li>
-        <li data-img="/media/bedroom.jpg"><span class="n">02</span><h3>Stratus</h3><p>Couette quatre saisons, deux épaisseurs pressionnées</p><b>289 €</b><img src="/media/bedroom.jpg" alt="" loading="lazy" /></li>
-        <li data-img="/media/mattress.jpg"><span class="n">03</span><h3>Nimbus</h3><p>Matelas laine, latex et ressorts ensachés</p><b>1 190 €</b><img src="/media/mattress.jpg" alt="" loading="lazy" /></li>
-        <li data-img="/media/linen.jpg"><span class="n">04</span><h3>Cirrus</h3><p>Parure en lin lavé, bleu ciel ou écru</p><b>169 €</b><img src="/media/linen.jpg" alt="" loading="lazy" /></li>
-        <li data-img="/media/percale.jpg"><span class="n">05</span><h3>Altus</h3><p>Drap housse et taies, percale 80 fils</p><b>119 €</b><img src="/media/percale.jpg" alt="" loading="lazy" /></li>
-        <li data-img="/media/throw.jpg"><span class="n">06</span><h3>Nuée</h3><p>Plaid en laine, carreaux bleu passé</p><b>139 €</b><img src="/media/throw.jpg" alt="" loading="lazy" /></li>
-        <li data-img="/media/pillow_stripe.webp" data-cut><span class="n">07</span><h3>Brume</h3><p>Coussin carré, lin à fines rayures</p><b>49 €</b><img src="/media/pillow_stripe.webp" alt="" loading="lazy" /></li>
-      </ul>
-      <div class="preview" id="preview"><img alt="" /><img alt="" /></div>
     </section>
 
     <!-- MATIÈRES -->

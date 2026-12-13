@@ -119,7 +119,19 @@ gsap.set('.drift', { opacity: 0 })
     .to(pillows, { y: 0, rotate: 0, opacity: 1, duration: 1.5, ease: 'back.out(1.1)', stagger: 0.14 }, 'wake+=0.8')
     .to('.reveal-fade', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.12 }, 'wake+=1.2')
     .to('.nav', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, '<')
-    .add(() => { lenis.start(); $('#loader').remove() })
+    .add(() => { lenis.start(); $('#loader').remove(); navAuto() })
+}
+
+/* ---------- nav : tucks away while reading down, returns on the way up ---------- */
+function navAuto() {
+  let hidden = false, lastY = scrollY
+  const set = (h) => { if (h === hidden) return; hidden = h; gsap.to('.nav', { yPercent: h ? -110 : 0, duration: 0.6, ease: 'power3.out' }) }
+  const check = () => {
+    const y = scrollY, dy = y - lastY
+    if (Math.abs(dy) > 6) { set(dy > 0 && y > innerHeight * 0.6); lastY = y }
+  }
+  lenis.on('scroll', check)
+  addEventListener('scroll', check, { passive: true })
 }
 
 /* ---------- hero : parallax, squishy pillows, scroll exit ---------- */
@@ -179,40 +191,86 @@ gsap.set('.drift', { opacity: 0 })
 }
 
 /* ---------- headings : lines rise into place ---------- */
-$$('.anatomy__head h2, .collection__head h2, .matter__head h2, .pick__head h2').forEach((h) =>
+$$('.anatomy__head h2, .collection__intro h2, .matter__head h2, .pick__head h2').forEach((h) =>
   gsap.from($$('.line > span', h), { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: h, start: 'top 82%' } })
 )
 
-/* ---------- collection : preview follows the cursor ---------- */
+/* ---------- collection : cushion cards drifting like clouds ----------
+   Desktop: the section is pinned and vertical scroll slides the track
+   sideways; cards bob at their own pace, sway with the scroll speed, lean
+   toward the cursor and squash when pressed. Phones: a native swipe row. */
 {
-  const list = $('#collectionList'), prev = $('#preview')
-  const imgs = $$('img', prev)
-  let flip = 0, lastX = 0
-  if (hasHover) {
-    const px = gsap.quickTo(prev, 'x', { duration: 0.7, ease: 'power3' })
-    const py = gsap.quickTo(prev, 'y', { duration: 0.7, ease: 'power3' })
-    const pr = gsap.quickTo(prev, 'rotation', { duration: 0.6, ease: 'power3' })
-    list.addEventListener('mousemove', (e) => {
-      px(e.clientX + 36); py(e.clientY - prev.offsetHeight / 2)
-      pr(gsap.utils.clamp(-9, 9, (e.clientX - lastX) * 0.4)); lastX = e.clientX
-    })
-    list.addEventListener('mouseenter', () => gsap.to(prev, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }))
-    list.addEventListener('mouseleave', () => gsap.to(prev, { opacity: 0, scale: 0.9, duration: 0.4 }))
-    $$('li', list).forEach((li) => {
-      li.addEventListener('mouseenter', () => {
-        const next = imgs[flip % 2], old = imgs[(flip + 1) % 2]; flip++
-        next.src = li.dataset.img
-        // cut-out pillows sit on a patch of sky instead of being cropped
-        next.classList.toggle('is-cut', 'cut' in li.dataset)
-        gsap.set(next, { zIndex: 2, clipPath: 'inset(100% 0 0 0 round 0px)' })
-        gsap.set(old, { zIndex: 1 })
-        gsap.to(next, { clipPath: 'inset(0% 0 0 0 round 0px)', duration: 0.7, ease: 'expo.out' })
-        gsap.fromTo(next, { scale: 1.2 }, { scale: 1, duration: 1.2, ease: 'expo.out' })
-      })
-    })
+  const sec = $('.collection'), track = $('#colTrack'), cards = $$('.card', track), intro = $('.collection__intro')
+  const count = $('#colCount'), bar = $('#colProg')
+  const N = cards.length
+  const setActive = (p) => {
+    count.textContent = String(Math.min(N, 1 + Math.round(p * (N - 1)))).padStart(2, '0')
+    bar.style.width = 100 / N + p * (100 - 100 / N) + '%'
   }
-  gsap.set(prev, { scale: 0.9 })
-  $$('li', list).forEach((li) => gsap.from(li, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 92%' } }))
+  const wide = matchMedia('(min-width:821px)')
+  let dist = 0, target = 0, cur = 0
+  const layout = () => {
+    if (!wide.matches) { sec.style.height = ''; gsap.set([track, intro], { x: 0, opacity: 1 }); return }
+    dist = Math.max(0, track.scrollWidth - innerWidth)
+    sec.style.height = innerHeight + dist + 'px'
+  }
+  layout()
+  ScrollTrigger.create({
+    trigger: sec, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true,
+    onRefresh: layout, onUpdate: (s) => (target = s.progress),
+  })
+  gsap.set(cards, { transformPerspective: 1000 })
+  // each card drifts on its own slow loop, like a cloud
+  cards.forEach((c, i) => gsap.to(c, { y: (i % 2 ? 1 : -1) * 14, duration: 3.2 + (i % 3) * 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -i }))
+  const sway = cards.map((c) => gsap.quickTo(c, 'rotation', { duration: 0.8, ease: 'power3' }))
+  gsap.ticker.add(() => {
+    if (!wide.matches) return
+    cur += (target - cur) * 0.1
+    gsap.set(track, { x: -cur * dist })
+    // the intro steps back as the first cushions drift over it
+    const covered = gsap.utils.clamp(0, 1, (cur * dist) / (intro.offsetWidth * 0.8))
+    gsap.set(intro, { x: -cur * dist * 0.25, opacity: 1 - covered })
+    setActive(cur)
+    const v = gsap.utils.clamp(-5, 5, lenis.velocity * 0.12)
+    sway.forEach((q, i) => q(v * (i % 2 ? 0.8 : 1.2)))
+  })
+  // phones: the counter follows the swipe
+  track.addEventListener('scroll', () => {
+    if (wide.matches) return
+    setActive(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth))
+  }, { passive: true })
+  setActive(0)
+  addEventListener('resize', layout)
+  wide.addEventListener('change', () => { layout(); ScrollTrigger.refresh() })
+
+  cards.forEach((c) => {
+    const img = $('.card__img', c)
+    if (hasHover) {
+      const rx = gsap.quickTo(c, 'rotationX', { duration: 0.8, ease: 'power3' })
+      const ry = gsap.quickTo(c, 'rotationY', { duration: 0.8, ease: 'power3' })
+      const ix = gsap.quickTo(img, 'x', { duration: 0.8, ease: 'power3' })
+      c.addEventListener('mousemove', (e) => {
+        const r = c.getBoundingClientRect()
+        const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5
+        ry(nx * 10); rx(-ny * 8); ix(nx * 12)
+      })
+      c.addEventListener('mouseleave', () => { rx(0); ry(0); ix(0) })
+    }
+    // press: the cushion squashes and puffs back up
+    c.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.card__add')) return
+      gsap.timeline()
+        .to(c, { scaleX: 1.04, scaleY: 0.95, duration: 0.15, ease: 'power2.out' })
+        .to(c, { scaleX: 1, scaleY: 1, duration: 0.9, ease: 'elastic.out(1,0.35)' })
+    })
+    const add = $('.card__add', c)
+    add.addEventListener('click', () => {
+      const on = add.classList.toggle('on')
+      add.textContent = on ? 'Ajouté' : 'Ajouter'
+      gsap.fromTo(c, { scale: on ? 1.04 : 0.98 }, { scale: 1, duration: 0.9, ease: 'elastic.out(1,0.4)' })
+    })
+  })
+  gsap.from(cards, { autoAlpha: 0, yPercent: 20, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: sec, start: 'top 70%' } })
 }
 
 /* ---------- materials : they drift down like down feathers ---------- */
@@ -344,7 +402,7 @@ gsap.from('.atelier__txt > *', { y: 50, opacity: 0, stagger: 0.1, duration: 1.1,
 {
   const tones = [
     ['.hero', '#a9d2f0'], ['.strip', '#f5f1e8'], ['.manifesto', '#f5f1e8'], ['.anatomy', '#d7e8f5'],
-    ['.collection', '#f5f1e8'], ['.matter', '#b9d9f1'], ['.atelier', '#f2dfc4'], ['.gallery', '#f1b89c'], ['.pick', '#272b52'],
+    ['.collection', '#b4d6f0'], ['.matter', '#f5f1e8'], ['.atelier', '#f2dfc4'], ['.gallery', '#f1b89c'], ['.pick', '#272b52'],
   ].map(([s, bg]) => {
     const n = parseInt(bg.slice(1), 16), lum = ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) / 255
     return { el: $(s), bg, fg: lum > 0.5 ? '#17233a' : '#f5f1e8' }

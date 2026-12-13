@@ -133,11 +133,15 @@ export function initSky() {
 
   const mouse = new THREE.Vector2(-1, -1), last = new THREE.Vector2(-1, -1)
   let moving = 0
-  hero.addEventListener('pointermove', (e) => {
+  const blow = (e) => {
     const r = hero.getBoundingClientRect()
     mouse.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height)
     moving = 1
-  })
+  }
+  hero.addEventListener('pointermove', blow)
+  // touch: a tap (or the start of a swipe) also clears the clouds under the finger
+  hero.addEventListener('pointerdown', (e) => { last.set(-1, -1); blow(e) })
+  hero.addEventListener('touchmove', (e) => blow(e.touches[0]), { passive: true })
 
   let visible = true
   ScrollTrigger.create({
